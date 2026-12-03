@@ -799,6 +799,22 @@
 "y": 0.88
 }
 },
+"amazona-albifrons-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.074,
+"y": 0.696
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 197,
+"heading2": 197,
+"tail": {
+"x": 0.946,
+"y": 0.965
+}
+},
 "amazona-amazonica-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -813,6 +829,22 @@
 "tail": {
 "x": 0.85,
 "y": 0.94
+}
+},
+"amazona-auropalliata-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.413,
+"y": 0.366
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 245,
+"heading2": 243,
+"tail": {
+"x": 0.686,
+"y": 0.945
 }
 },
 "amazona-oratrix-2": {
@@ -1919,6 +1951,22 @@
 "y": 0.89
 }
 },
+"ara-macao-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.249,
+"y": 0.556
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 191,
+"heading2": 191,
+"tail": {
+"x": 0.98,
+"y": 0.696
+}
+},
 "aramus-guarauna-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -2399,6 +2447,22 @@
 "y": 0.358
 }
 },
+"aulacorhynchus-prasinus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.027,
+"y": 0.485
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 187,
+"heading2": 187,
+"tail": {
+"x": 0.974,
+"y": 0.603
+}
+},
 "austronomus-australis-2": {
 "ambiguous": false,
 "ambiguous2": null,
@@ -2655,6 +2719,22 @@
 "y": 0.97
 }
 },
+"baryphthengus-martii-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.021,
+"y": 0.532
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 196,
+"heading2": 195,
+"tail": {
+"x": 0.978,
+"y": 0.806
+}
+},
 "biziura-lobata-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -2879,6 +2959,22 @@
 "y": 0.62
 }
 },
+"brotogeris-jugularis-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.092,
+"y": 0.542
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 209,
+"heading2": 209,
+"tail": {
+"x": 0.869,
+"y": 0.978
+}
+},
 "bubo-bengalensis-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -3021,6 +3117,22 @@
 "tail": {
 "x": 0.87,
 "y": 0.71
+}
+},
+"buteo-brachyurus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.581,
+"y": 0.558
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 318,
+"heading2": 314,
+"tail": {
+"x": 0.18,
+"y": 0.92
 }
 },
 "buteo-buteo-2": {
@@ -3830,6 +3942,54 @@
 "y": 0.96
 }
 },
+"camptostoma-imberbe-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.274,
+"y": 0.375
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 214,
+"heading2": 213,
+"tail": {
+"x": 0.96,
+"y": 0.83
+}
+},
+"campylorhynchus-rufinucha-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.02,
+"y": 0.5
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 204,
+"heading2": 203,
+"tail": {
+"x": 0.9,
+"y": 0.9
+}
+},
+"cantorchilus-modestus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.279,
+"y": 0.191
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 240,
+"heading2": 241,
+"tail": {
+"x": 0.72,
+"y": 0.96
+}
+},
 "caprimulgus-europaeus-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -4371,6 +4531,22 @@
 "tail": {
 "x": 0.89,
 "y": 0.7
+}
+},
+"chiroxiphia-linearis-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.676,
+"y": 0.104
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 293,
+"heading2": 294,
+"tail": {
+"x": 0.305,
+"y": 0.966
 }
 },
 "chlamydera-maculata-2": {
@@ -4977,6 +5153,22 @@
 "y": 0.71
 }
 },
+"claravis-pretiosa-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.024,
+"y": 0.633
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 201,
+"heading2": 201,
+"tail": {
+"x": 0.914,
+"y": 0.968
+}
+},
 "climacteris-erythrops-2": {
 "ambiguous": false,
 "beak": {
@@ -5081,6 +5273,22 @@
 "tail": {
 "x": 0.167,
 "y": 0.894
+}
+},
+"colinus-cristatus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.327,
+"y": 0.246
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 237,
+"heading2": 234,
+"tail": {
+"x": 0.707,
+"y": 0.835
 }
 },
 "colinus-virginianus-2": {
@@ -5215,6 +5423,22 @@
 "y": 0.83
 }
 },
+"columbina-inca-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.075,
+"y": 0.524
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 211,
+"heading2": 211,
+"tail": {
+"x": 0.832,
+"y": 0.975
+}
+},
 "columbina-passerina-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -5242,6 +5466,22 @@
 "tail": {
 "x": 0.72,
 "y": 0.8
+}
+},
+"contopus-cinereus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.291,
+"y": 0.4
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 232,
+"heading2": 233,
+"tail": {
+"x": 0.72,
+"y": 0.95
 }
 },
 "contopus-cooperi-2": {
@@ -6387,6 +6627,22 @@
 "y": 0.535
 }
 },
+"dromococcyx-phasianellus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.131,
+"y": 0.477
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 170,
+"heading2": 169,
+"tail": {
+"x": 0.975,
+"y": 0.324
+}
+},
 "drymomantis-fallax-2": {
 "ambiguous": true,
 "beak": {
@@ -6462,6 +6718,22 @@
 "tail": {
 "x": 0.9,
 "y": 0.65
+}
+},
+"dryocopus-lineatus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.269,
+"y": 0.288
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 233,
+"heading2": 233,
+"tail": {
+"x": 0.772,
+"y": 0.964
 }
 },
 "dryocopus-martius-2": {
@@ -6926,6 +7198,22 @@
 "y": 0.942
 }
 },
+"empidonax-flaviventris-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.825,
+"y": 0.355
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 322,
+"heading2": 316,
+"tail": {
+"x": 0.138,
+"y": 0.9
+}
+},
 "empidonax-hammondii-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -7293,6 +7581,38 @@
 "y": 0.72
 }
 },
+"euphonia-affinis-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.187,
+"y": 0.468
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 211,
+"heading2": 206,
+"tail": {
+"x": 0.872,
+"y": 0.876
+}
+},
+"euphonia-hirundinacea-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.332,
+"y": 0.381
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 227,
+"heading2": 228,
+"tail": {
+"x": 0.862,
+"y": 0.94
+}
+},
 "euplectes-afer-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -7307,6 +7627,22 @@
 "tail": {
 "x": 0.87,
 "y": 0.89
+}
+},
+"eupsittula-canicularis-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.046,
+"y": 0.532
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 206,
+"heading2": 205,
+"tail": {
+"x": 0.973,
+"y": 0.976
 }
 },
 "eurostopodus-argus-2": {
@@ -8367,6 +8703,22 @@
 "y": 0.75
 }
 },
+"glaucidium-brasilianum-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.468,
+"y": 0.505
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 247,
+"heading2": 250,
+"tail": {
+"x": 0.65,
+"y": 0.935
+}
+},
 "glaucidium-gnoma-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -8793,6 +9145,22 @@
 "tail": {
 "x": 0.944,
 "y": 0.925
+}
+},
+"herpetotheres-cachinnans-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.33,
+"y": 0.395
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 219,
+"heading2": 220,
+"tail": {
+"x": 0.753,
+"y": 0.738
 }
 },
 "heteroscenes-pallidus-2": {
@@ -9876,6 +10244,38 @@
 "y": 0.857
 }
 },
+"lepidocolaptes-souleyetii-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.024,
+"y": 0.341
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 199,
+"heading2": 200,
+"tail": {
+"x": 0.974,
+"y": 0.67
+}
+},
+"leptotila-verreauxi-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.972,
+"y": 0.53
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 335,
+"heading2": 336,
+"tail": {
+"x": 0.08,
+"y": 0.94
+}
+},
 "lepus-europaeus-2": {
 "ambiguous": false,
 "beak": {
@@ -10365,6 +10765,22 @@
 "y": 0.842
 }
 },
+"lophostrix-cristata-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.408,
+"y": 0.508
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 162,
+"heading2": 163,
+"tail": {
+"x": 0.871,
+"y": 0.355
+}
+},
 "loxia-curvirostra-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -10812,6 +11228,22 @@
 "y": 0.88
 }
 },
+"megarynchus-pitangua-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.308,
+"y": 0.178
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 240,
+"heading2": 239,
+"tail": {
+"x": 0.748,
+"y": 0.946
+}
+},
 "megascops-asio-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -10826,6 +11258,22 @@
 "tail": {
 "x": 0.716,
 "y": 0.655
+}
+},
+"megascops-cooperi-2": {
+"ambiguous": true,
+"ambiguous2": true,
+"beak": {
+"x": 0.508,
+"y": 0.518
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 273,
+"heading2": 273,
+"tail": {
+"x": 0.485,
+"y": 0.956
 }
 },
 "megascops-kennicottii-2": {
@@ -10892,6 +11340,22 @@
 "y": 0.88
 }
 },
+"melanerpes-hoffmannii-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.26,
+"y": 0.407
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 224,
+"heading2": 224,
+"tail": {
+"x": 0.83,
+"y": 0.965
+}
+},
 "melanerpes-lewis-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -10906,6 +11370,22 @@
 "tail": {
 "x": 0.85,
 "y": 0.9
+}
+},
+"melanerpes-rubricapillus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.26,
+"y": 0.305
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 230,
+"heading2": 230,
+"tail": {
+"x": 0.795,
+"y": 0.954
 }
 },
 "melanitta-americana-2": {
@@ -11348,6 +11828,22 @@
 "y": 0.955
 }
 },
+"micrastur-semitorquatus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.975,
+"y": 0.528
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 355,
+"heading2": 355,
+"tail": {
+"x": 0.026,
+"y": 0.615
+}
+},
 "microcarbo-melanoleucos-2": {
 "ambiguous": false,
 "beak": {
@@ -11520,6 +12016,22 @@
 "tail": {
 "x": 0.929,
 "y": 0.846
+}
+},
+"momotus-lessonii-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.762,
+"y": 0.36
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 322,
+"heading2": 322,
+"tail": {
+"x": 0.058,
+"y": 0.918
 }
 },
 "monarcha-melanopsis-2": {
@@ -11824,6 +12336,54 @@
 "y": 0.68
 }
 },
+"myiarchus-nuttingi-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.977,
+"y": 0.493
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 336,
+"heading2": 334,
+"tail": {
+"x": 0.026,
+"y": 0.908
+}
+},
+"myiarchus-tuberculifer-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.03,
+"y": 0.51
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 212,
+"heading2": 209,
+"tail": {
+"x": 0.77,
+"y": 0.97
+}
+},
+"myiodynastes-maculatus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.196,
+"y": 0.477
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 206,
+"heading2": 204,
+"tail": {
+"x": 0.905,
+"y": 0.826
+}
+},
 "myiopsitta-monachus-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -11838,6 +12398,22 @@
 "tail": {
 "x": 0.181,
 "y": 0.781
+}
+},
+"myiozetetes-similis-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.361,
+"y": 0.174
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 254,
+"heading2": 251,
+"tail": {
+"x": 0.588,
+"y": 0.953
 }
 },
 "myotis-macropus-2": {
@@ -12210,6 +12786,22 @@
 "y": 0.815
 }
 },
+"nyctibius-grandis-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.224,
+"y": 0.558
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 210,
+"heading2": 212,
+"tail": {
+"x": 0.78,
+"y": 0.88
+}
+},
 "nycticorax-caledonicus-2": {
 "ambiguous": false,
 "beak": {
@@ -12237,6 +12829,22 @@
 "tail": {
 "x": 0.7,
 "y": 0.6
+}
+},
+"nyctidromus-albicollis-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.287,
+"y": 0.26
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 187,
+"heading2": 188,
+"tail": {
+"x": 0.974,
+"y": 0.347
 }
 },
 "nymphicus-hollandicus-2": {
@@ -13293,6 +13901,22 @@
 "y": 0.905
 }
 },
+"peucaea-ruficauda-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.281,
+"y": 0.467
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 214,
+"heading2": 214,
+"tail": {
+"x": 0.93,
+"y": 0.91
+}
+},
 "pezoporus-wallicus-2": {
 "ambiguous": false,
 "beak": {
@@ -14205,6 +14829,22 @@
 "tail": {
 "x": 0.881,
 "y": 0.881
+}
+},
+"pitangus-sulphuratus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.024,
+"y": 0.72
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 156,
+"heading2": 156,
+"tail": {
+"x": 0.95,
+"y": 0.3
 }
 },
 "pitta-versicolor-2": {
@@ -15401,6 +16041,22 @@
 "y": 0.87
 }
 },
+"pulsatrix-perspicillata-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.323,
+"y": 0.627
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 195,
+"heading2": 197,
+"tail": {
+"x": 0.875,
+"y": 0.775
+}
+},
 "pycnonotus-jocosus-2": {
 "ambiguous": false,
 "beak": {
@@ -15913,6 +16569,22 @@
 "tail": {
 "x": 0.923,
 "y": 0.923
+}
+},
+"saltator-striatipectus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.33,
+"y": 0.14
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 245,
+"heading2": 247,
+"tail": {
+"x": 0.7,
+"y": 0.93
 }
 },
 "saxicola-maurus-2": {
@@ -17538,6 +18210,22 @@
 "y": 0.85
 }
 },
+"strix-virgata-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.408,
+"y": 0.483
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 236,
+"heading2": 237,
+"tail": {
+"x": 0.68,
+"y": 0.88
+}
+},
 "struthidea-cinerea-2": {
 "ambiguous": false,
 "beak": {
@@ -18192,6 +18880,22 @@
 "y": 0.9
 }
 },
+"thraupis-episcopus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.249,
+"y": 0.468
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 218,
+"heading2": 219,
+"tail": {
+"x": 0.875,
+"y": 0.95
+}
+},
 "threskiornis-molucca-2": {
 "ambiguous": false,
 "beak": {
@@ -18671,6 +19375,38 @@
 "y": 0.158
 }
 },
+"trogon-caligatus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.878,
+"y": 0.378
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 326,
+"heading2": 325,
+"tail": {
+"x": 0.055,
+"y": 0.94
+}
+},
+"trogon-melanocephalus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.224,
+"y": 0.435
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 215,
+"heading2": 215,
+"tail": {
+"x": 0.935,
+"y": 0.942
+}
+},
 "turdus-atrogularis-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -18701,6 +19437,22 @@
 "tail": {
 "x": 0.88,
 "y": 0.65
+}
+},
+"turdus-grayi-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.624,
+"y": 0.28
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 315,
+"heading2": 319,
+"tail": {
+"x": 0.14,
+"y": 0.77
 }
 },
 "turdus-iliacus-2": {
@@ -18910,6 +19662,22 @@
 "tail": {
 "x": 0.635,
 "y": 0.815
+}
+},
+"tyrannus-melancholicus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.218,
+"y": 0.381
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 220,
+"heading2": 219,
+"tail": {
+"x": 0.89,
+"y": 0.935
 }
 },
 "tyrannus-tyrannus-2": {
