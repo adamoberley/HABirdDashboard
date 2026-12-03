@@ -2449,15 +2449,15 @@
 },
 "aulacorhynchus-prasinus-2": {
 "ambiguous": false,
-"ambiguous2": false,
+"ambiguous2": null,
 "beak": {
 "x": 0.027,
 "y": 0.485
 },
 "confidence": "high",
-"confidence2": "high",
+"confidence2": null,
 "heading": 187,
-"heading2": 187,
+"heading2": null,
 "tail": {
 "x": 0.974,
 "y": 0.603
@@ -5163,7 +5163,7 @@
 "confidence": "high",
 "confidence2": "high",
 "heading": 201,
-"heading2": 201,
+"heading2": 198,
 "tail": {
 "x": 0.914,
 "y": 0.968
@@ -6730,7 +6730,7 @@
 "confidence": "high",
 "confidence2": "high",
 "heading": 233,
-"heading2": 233,
+"heading2": 234,
 "tail": {
 "x": 0.772,
 "y": 0.964
@@ -11382,7 +11382,7 @@
 "confidence": "high",
 "confidence2": "high",
 "heading": 230,
-"heading2": 230,
+"heading2": 190,
 "tail": {
 "x": 0.795,
 "y": 0.954
