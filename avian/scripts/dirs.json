@@ -2911,6 +2911,22 @@
 "y": 0.85
 }
 },
+"bubo-scandiacus-2": {
+"ambiguous": true,
+"ambiguous2": true,
+"beak": {
+"x": 0.421,
+"y": 0.505
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 249,
+"heading2": 249,
+"tail": {
+"x": 0.592,
+"y": 0.948
+}
+},
 "bubo-virginianus-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -9371,6 +9387,22 @@
 "tail": {
 "x": 0.888,
 "y": 0.558
+}
+},
+"lanius-borealis-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.024,
+"y": 0.37
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 178,
+"heading2": 178,
+"tail": {
+"x": 0.968,
+"y": 0.345
 }
 },
 "lanius-collurio-2": {
