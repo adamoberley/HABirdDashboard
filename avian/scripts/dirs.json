@@ -2815,6 +2815,22 @@
 "y": 0.68
 }
 },
+"botaurus-exilis-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.02,
+"y": 0.545
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 189,
+"heading2": 190,
+"tail": {
+"x": 0.825,
+"y": 0.675
+}
+},
 "botaurus-flavicollis-2": {
 "ambiguous": false,
 "ambiguous2": null,
@@ -3523,16 +3539,16 @@
 "ambiguous": false,
 "ambiguous2": false,
 "beak": {
-"x": 0.088,
-"y": 0.467
+"x": 0.124,
+"y": 0.39
 },
 "confidence": "high",
 "confidence2": "high",
-"heading": 195,
-"heading2": 189,
+"heading": 182,
+"heading2": 182,
 "tail": {
-"x": 0.813,
-"y": 0.667
+"x": 0.98,
+"y": 0.415
 }
 },
 "calidris-canutus-2": {
@@ -5247,16 +5263,16 @@
 "ambiguous": false,
 "ambiguous2": false,
 "beak": {
-"x": 0.15,
-"y": 0.35
+"x": 0.023,
+"y": 0.438
 },
 "confidence": "high",
 "confidence2": "high",
-"heading": 218,
-"heading2": 218,
+"heading": 191,
+"heading2": 191,
 "tail": {
-"x": 0.85,
-"y": 0.9
+"x": 0.976,
+"y": 0.622
 }
 },
 "colaptes-auratus-2": {
@@ -5504,16 +5520,16 @@
 "ambiguous": false,
 "ambiguous2": false,
 "beak": {
-"x": 0.45,
-"y": 0.26
+"x": 0.683,
+"y": 0.311
 },
 "confidence": "high",
 "confidence2": "high",
-"heading": 245,
-"heading2": 240,
+"heading": 315,
+"heading2": 316,
 "tail": {
-"x": 0.75,
-"y": 0.91
+"x": 0.156,
+"y": 0.835
 }
 },
 "contopus-virens-2": {
@@ -5941,6 +5957,22 @@
 "tail": {
 "x": 0.62,
 "y": 0.49
+}
+},
+"crypturellus-soui-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.023,
+"y": 0.523
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 199,
+"heading2": 200,
+"tail": {
+"x": 0.864,
+"y": 0.815
 }
 },
 "cuculus-canorus-2": {
@@ -11260,6 +11292,22 @@
 "y": 0.655
 }
 },
+"megascops-choliba-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.354,
+"y": 0.575
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 222,
+"heading2": 216,
+"tail": {
+"x": 0.72,
+"y": 0.9
+}
+},
 "megascops-cooperi-2": {
 "ambiguous": true,
 "ambiguous2": true,
@@ -14612,6 +14660,22 @@
 "y": 0.825
 }
 },
+"piaya-cayana-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.018,
+"y": 0.42
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 211,
+"heading2": 211,
+"tail": {
+"x": 0.965,
+"y": 0.982
+}
+},
 "pica-hudsonia-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -15627,6 +15691,22 @@
 "tail": {
 "x": 0.77,
 "y": 0.78
+}
+},
+"psarocolius-montezuma-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.024,
+"y": 0.456
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 199,
+"heading2": 199,
+"tail": {
+"x": 0.978,
+"y": 0.778
 }
 },
 "psephotus-haematonotus-2": {
@@ -18843,6 +18923,22 @@
 "y": 0.698
 }
 },
+"thamnophilus-doliatus-2": {
+"ambiguous": false,
+"ambiguous2": false,
+"beak": {
+"x": 0.975,
+"y": 0.385
+},
+"confidence": "high",
+"confidence2": "high",
+"heading": 346,
+"heading2": 345,
+"tail": {
+"x": 0.03,
+"y": 0.62
+}
+},
 "theristicus-melanopis-2": {
 "ambiguous": false,
 "ambiguous2": false,
@@ -19737,16 +19833,16 @@
 "ambiguous": false,
 "ambiguous2": false,
 "beak": {
-"x": 0.21,
-"y": 0.56
+"x": 0.566,
+"y": 0.626
 },
 "confidence": "high",
 "confidence2": "high",
-"heading": 205,
-"heading2": 205,
+"heading": 322,
+"heading2": 323,
 "tail": {
-"x": 0.67,
-"y": 0.77
+"x": 0.32,
+"y": 0.815
 }
 },
 "tyto-furcata-2": {
