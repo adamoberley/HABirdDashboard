@@ -9179,22 +9179,6 @@
 "y": 0.925
 }
 },
-"herpetotheres-cachinnans-2": {
-"ambiguous": false,
-"ambiguous2": false,
-"beak": {
-"x": 0.33,
-"y": 0.395
-},
-"confidence": "high",
-"confidence2": "high",
-"heading": 219,
-"heading2": 220,
-"tail": {
-"x": 0.753,
-"y": 0.738
-}
-},
 "heteroscenes-pallidus-2": {
 "ambiguous": false,
 "beak": {
@@ -9431,22 +9415,6 @@
 "tail": {
 "x": 0.875,
 "y": 0.67
-}
-},
-"hydroprogne-caspia-2": {
-"ambiguous": false,
-"ambiguous2": false,
-"beak": {
-"x": 0.05,
-"y": 0.58
-},
-"confidence": "high",
-"confidence2": "high",
-"heading": 190,
-"heading2": 189,
-"tail": {
-"x": 0.979,
-"y": 0.74
 }
 },
 "hylacola-pyrrhopygia-2": {
@@ -16169,22 +16137,6 @@
 "tail": {
 "x": 0.881,
 "y": 0.936
-}
-},
-"pyrocephalus-rubinus-2": {
-"ambiguous": false,
-"ambiguous2": false,
-"beak": {
-"x": 0.21,
-"y": 0.4
-},
-"confidence": "high",
-"confidence2": "high",
-"heading": 194,
-"heading2": 194,
-"tail": {
-"x": 0.86,
-"y": 0.565
 }
 },
 "pyrrhocorax-graculus-2": {

@@ -1,7 +1,7 @@
 (function () {
   // Bumped whenever the offline sketch build changes, so the browser
   // doesn't keep a stale cache after we regenerate the sketches.
-  var SKETCH_VERSION = 'r24'; // r24: 55 Costa Rican species (BirdNET-Pi station La Ceibona); new Baird's Sandpiper, Black-billed Cuckoo, Western Wood-Pewee and Barn Owl (flight) art.
+  var SKETCH_VERSION = 'r24'; // r24: 63 Costa Rican species (BirdNET-Go station La Ceibona); new Baird's Sandpiper, Black-billed Cuckoo, Western Wood-Pewee, Vermilion Flycatcher, Caspian Tern and Barn Owl (flight) art.
                               // r23: 33 species for PA (#91) and New Zealand (#105), White-throated Sparrow flight pose (#102).
                               // r22: 73 southeastern US species (birds, frogs, insects, mammals, bats) (#103).
                               // r21: add Rusty Blackbird (Euphagus carolinus).
@@ -20,7 +20,7 @@
   // equivalent to a global cache purge for /api/img. (caches.default
   // .delete() in the worker only affects ONE colo at a time, so a
   // versioned URL is the only reliable way to invalidate everywhere.)
-  var IMG_VERSION = 'r24'; // r24: 55 Costa Rican species (BirdNET-Pi station La Ceibona); new Baird's Sandpiper, Black-billed Cuckoo, Western Wood-Pewee and Barn Owl (flight) art.
+  var IMG_VERSION = 'r24'; // r24: 63 Costa Rican species (BirdNET-Go station La Ceibona); new Baird's Sandpiper, Black-billed Cuckoo, Western Wood-Pewee, Vermilion Flycatcher, Caspian Tern and Barn Owl (flight) art.
                            // r23: 33 species for PA (#91) and New Zealand (#105), White-throated Sparrow flight pose (#102).
                            // r22: 73 southeastern US species (birds, frogs, insects, mammals, bats) (#103).
                            // r21: add Rusty Blackbird (Euphagus carolinus).
