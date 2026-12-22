@@ -58,7 +58,7 @@ class Capturer:
         )
         page = ctx.new_page()
         try:
-            page.goto(self.url, wait_until="networkidle", timeout=60_000)
+            page.goto(self.url, wait_until="domcontentloaded", timeout=60_000)
 
             # Select the requested time window (24H is the harness default).
             if opts.window_hours != 24:
@@ -67,7 +67,7 @@ class Capturer:
                         f'#winPick button[data-h="{opts.window_hours}"]',
                         timeout=4_000,
                     )
-                    page.wait_for_load_state("networkidle", timeout=30_000)
+                    page.wait_for_load_state("domcontentloaded", timeout=30_000)
                 except Exception as exc:  # noqa: BLE001
                     log.debug("window select skipped: %s", exc)
 
