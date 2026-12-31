@@ -17,8 +17,18 @@ from options import Options
 log = logging.getLogger("birdframe.capture")
 
 # Time to let the collage bloom in, weather paint, and the packer re-settle
-# after networkidle before we grab the frame.
+# after the birds are in before we grab the frame.
 SETTLE_MS = 5000
+
+# The page is ready once BirdNET-Go's answer is drawn (apt.js then marks the
+# collage data-loaded, birds or no birds) and every bird's artwork is in. Not
+# "networkidle": one request that hangs, even one the collage doesn't need,
+# would fail every render (#117).
+READY_JS = """() => {
+  const c = document.getElementById('collage');
+  return !!c && c.hasAttribute('data-loaded') &&
+    [...c.querySelectorAll('.gtile img')].every((i) => i.complete);
+}"""
 
 
 class Capturer:
@@ -60,23 +70,15 @@ class Capturer:
         try:
             page.goto(self.url, wait_until="domcontentloaded", timeout=60_000)
 
-            # Select the requested time window (24H is the harness default).
-            if opts.window_hours != 24:
-                try:
-                    page.click(
-                        f'#winPick button[data-h="{opts.window_hours}"]',
-                        timeout=4_000,
-                    )
-                    page.wait_for_load_state("domcontentloaded", timeout=30_000)
-                except Exception as exc:  # noqa: BLE001
-                    log.debug("window select skipped: %s", exc)
+            # A timeout here (BirdNET-Go down) fails this render, so the TV keeps
+            # its last picture rather than getting a blank one.
+            page.wait_for_function(READY_JS, timeout=60_000)
 
             # Strip on-screen chrome - this is wall art. Always hide the top
             # page bar (window picker + menu) and zero the collage view's
             # padding: its 88px bottom reserve for the now-hidden view slider
             # pushed the flock above centre. The caption is optional; the paper
             # colour computed above (day/night/circadian) is applied as --paper.
-            # The window was already selected above, while the bar was present.
             art_css = (
                 "header.top{display:none!important;}"
                 ".view#v0{padding:0!important;}"

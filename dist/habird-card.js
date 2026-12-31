@@ -2579,12 +2579,21 @@ function runHABirdApp(__root, __shell, __cardConfig, __imgBase) {
       // "done with this clip" moment short of the element being GC'd -
       // one clip's worth of blob per play is an acceptable trade for
       // Private Mode installs actually being able to play clips at all.
-      bgAudioFetch(url).then(function (r) {
+      //
+      // iOS only lets an element play if a tap touched it. The tap is over
+      // by the time the clip arrives, so load() the still-empty element now;
+      // that is enough for WebKit to allow play() later.
+      try { audio.load(); } catch (e) {}
+      // play() before there is a src is rejected by WebKit once the src
+      // arrives (#118), so callers wait for this first.
+      audio.srcReady = bgAudioFetch(url).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.blob();
       }).then(function (blob) {
         audio.src = URL.createObjectURL(blob);
-      }).catch(function () {
+        audio.srcReady = null;
+      });
+      audio.srcReady.catch(function () {
         // Surface the same failure state a bare <audio src> 401/404 would -
         // existing 'error' listeners (e.g. the play button's "missing"
         // state) still fire even though this never touched audio.src.
@@ -6452,6 +6461,10 @@ function runHABirdApp(__root, __shell, __cardConfig, __imgBase) {
       renderTimeIndependent(animate);
       renderCollageFromData(animate);
       renderLatest();
+      // Tells the Bird Frame add-on's screenshotter that the collage shows
+      // BirdNET-Go's answer, even when that is "no birds". A failed fetch
+      // doesn't count; the next poll may still get one.
+      if (parts[4]) collage.setAttribute('data-loaded', '');
     });
   }
 
@@ -7049,6 +7062,7 @@ function runHABirdApp(__root, __shell, __cardConfig, __imgBase) {
   var SPECIES_CACHE = {};
   var WIKI_CACHE = {};
   var modalAudio = null;
+  var modalPlayPending = null;   // the audio that should play once its clip loads
   var modalRecBtn = null;
   var __modalSci = null;   // species currently shown in the detail modal
   function fmtRecTime(d, t) {
@@ -7121,6 +7135,7 @@ function runHABirdApp(__root, __shell, __cardConfig, __imgBase) {
   // mutable on a paused element) and then resume from the same spot.
   // The cursor stays visible at its last position.
   function pauseModalAudio() {
+    modalPlayPending = null;
     stopCursorLoop();
     if (modalAudio) { try { modalAudio.pause(); } catch (e) {} }
     if (modalRecBtn) {
@@ -7128,10 +7143,24 @@ function runHABirdApp(__root, __shell, __cardConfig, __imgBase) {
       modalRecBtn.innerHTML = ICON_PLAY;
     }
   }
+  // Play modalAudio, first waiting for its clip if that is still being
+  // fetched (see makeAudio). Pausing, stopping or switching rows meanwhile
+  // clears modalPlayPending, which cancels the wait.
+  function playModalAudio() {
+    var audio = modalAudio;
+    if (!audio.srcReady) return audio.play();
+    modalPlayPending = audio;
+    return audio.srcReady.then(function () {
+      if (modalPlayPending !== audio) return;
+      modalPlayPending = null;
+      return audio.play();
+    });
+  }
   // Hard-stop: pause + tear down the audio + clear cursor. Used when
   // switching rows or closing the modal.
   function stopModalAudio() {
     audioRelease(stopModalAudio);
+    modalPlayPending = null;
     stopCursorLoop();
     if (modalAudio) { try { modalAudio.pause(); } catch (e) {} modalAudio = null; }
     if (modalRecBtn) {
@@ -8443,11 +8472,11 @@ function runHABirdApp(__root, __shell, __cardConfig, __imgBase) {
 
       if (modalRecBtn === playBtn && modalAudio) {
         // Same row's button - toggle pause/resume.
-        if (modalAudio.paused) {
+        if (modalAudio.paused && modalPlayPending !== modalAudio) {
           playBtn.setAttribute('data-active', 'true');
           playBtn.innerHTML = ICON_PAUSE;
           audioClaim(stopModalAudio);   // stop any card / live-stream audio
-          modalAudio.play().catch(function () {});
+          playModalAudio().catch(function () {});
         } else {
           pauseModalAudio();
         }
@@ -8467,6 +8496,7 @@ function runHABirdApp(__root, __shell, __cardConfig, __imgBase) {
       var audio = makeAudio(bgAudioUrl(pfile));
       modalAudio = audio;
       audio.addEventListener('loadedmetadata', function () {
+        if (modalAudio !== audio) return;   // stopped while its clip loaded
         strip.classList.add('armed');
       });
       audio.addEventListener('playing', startCursorLoop);
@@ -8485,11 +8515,12 @@ function runHABirdApp(__root, __shell, __cardConfig, __imgBase) {
         }
       });
       audio.addEventListener('error', function () {
+        if (modalAudio !== audio) return;   // another recording took over
         stopModalAudio();
         playBtn.innerHTML = '<span style="font-size:8px">!</span>';
         setTimeout(function () { playBtn.innerHTML = ICON_PLAY; }, 1500);
       });
-      audio.play().catch(function () { stopModalAudio(); });
+      playModalAudio().catch(function () { if (modalAudio === audio) stopModalAudio(); });
       return;
     }
 
