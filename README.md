@@ -757,7 +757,7 @@ docker compose up -d --build        # open http://<host>:8090/
   uncomment its volume line in `compose.yaml`. Updates never overwrite it.
   URL parameters (`?wall`, `?names`, `?ring` …) work as above.
 - **Version:** `HABIRD_REF` in `compose.yaml` pins a release tag (for example
-  `v1.11.0`); the default follows the latest. Rebuild to update:
+  `v1.12.0`); the default follows the latest. Rebuild to update:
   `docker compose up -d --build`.
 - **Offline artwork:** mount a clone's `avian/assets` at
   `/usr/share/nginx/html/assets` (the commented line in `compose.yaml`);
