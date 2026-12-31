@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.12.0 — 2026-12-30
 
 ### Added
 - **63 Costa Rican species**
@@ -35,6 +35,8 @@
   @tom-fleming). It waited for the page's network to go quiet, so a single
   stalled request failed every render. It now waits for the birds and their
   artwork. If BirdNET-Go is down, the TV keeps its last picture.
+- **Bird Frame sets its configured time window before the page loads**
+  instead of clicking it afterwards, which a slow page could miss.
 
 ## v1.11.0 — 2026-11-27
 
