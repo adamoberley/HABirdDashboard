@@ -1,7 +1,9 @@
 (function () {
   // Bumped whenever the offline sketch build changes, so the browser
   // doesn't keep a stale cache after we regenerate the sketches.
-  var SKETCH_VERSION = 'r23'; // r23: 33 species for PA (#91) and New Zealand (#105), White-throated Sparrow flight pose (#102).
+  var SKETCH_VERSION = 'r24'; // r24: 63 Costa Rican species and six redraws (#114), 83 mostly
+                              // South African species (#116), Snowy Owl and Northern Shrike (#115).
+                              // r23: 33 species for PA (#91) and New Zealand (#105), White-throated Sparrow flight pose (#102).
                               // r22: 73 southeastern US species (birds, frogs, insects, mammals, bats) (#103).
                               // r21: add Rusty Blackbird (Euphagus carolinus).
                               // r20: add Tui (Prosthemadera novaeseelandiae).
@@ -19,7 +21,9 @@
   // equivalent to a global cache purge for /api/img. (caches.default
   // .delete() in the worker only affects ONE colo at a time, so a
   // versioned URL is the only reliable way to invalidate everywhere.)
-  var IMG_VERSION = 'r23'; // r23: 33 species for PA (#91) and New Zealand (#105), White-throated Sparrow flight pose (#102).
+  var IMG_VERSION = 'r24'; // r24: 63 Costa Rican species and six redraws (#114), 83 mostly
+                           // South African species (#116), Snowy Owl and Northern Shrike (#115).
+                           // r23: 33 species for PA (#91) and New Zealand (#105), White-throated Sparrow flight pose (#102).
                            // r22: 73 southeastern US species (birds, frogs, insects, mammals, bats) (#103).
                            // r21: add Rusty Blackbird (Euphagus carolinus).
                            // r20: add Tui (Prosthemadera novaeseelandiae).
@@ -302,12 +306,21 @@
       // "done with this clip" moment short of the element being GC'd -
       // one clip's worth of blob per play is an acceptable trade for
       // Private Mode installs actually being able to play clips at all.
-      bgAudioFetch(url).then(function (r) {
+      //
+      // iOS only lets an element play if a tap touched it. The tap is over
+      // by the time the clip arrives, so load() the still-empty element now;
+      // that is enough for WebKit to allow play() later.
+      try { audio.load(); } catch (e) {}
+      // play() before there is a src is rejected by WebKit once the src
+      // arrives (#118), so callers wait for this first.
+      audio.srcReady = bgAudioFetch(url).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.blob();
       }).then(function (blob) {
         audio.src = URL.createObjectURL(blob);
-      }).catch(function () {
+        audio.srcReady = null;
+      });
+      audio.srcReady.catch(function () {
         // Surface the same failure state a bare <audio src> 401/404 would -
         // existing 'error' listeners (e.g. the play button's "missing"
         // state) still fire even though this never touched audio.src.
@@ -4175,6 +4188,10 @@
       renderTimeIndependent(animate);
       renderCollageFromData(animate);
       renderLatest();
+      // Tells the Bird Frame add-on's screenshotter that the collage shows
+      // BirdNET-Go's answer, even when that is "no birds". A failed fetch or
+      // an error message doesn't count; the next poll may still get one.
+      if (parts[4] && !collage.querySelector('.collage-error')) collage.setAttribute('data-loaded', '');
     });
   }
 
@@ -4772,6 +4789,7 @@
   var SPECIES_CACHE = {};
   var WIKI_CACHE = {};
   var modalAudio = null;
+  var modalPlayPending = null;   // the audio that should play once its clip loads
   var modalRecBtn = null;
   var __modalSci = null;   // species currently shown in the detail modal
   function fmtRecTime(d, t) {
@@ -4844,6 +4862,7 @@
   // mutable on a paused element) and then resume from the same spot.
   // The cursor stays visible at its last position.
   function pauseModalAudio() {
+    modalPlayPending = null;
     stopCursorLoop();
     if (modalAudio) { try { modalAudio.pause(); } catch (e) {} }
     if (modalRecBtn) {
@@ -4851,10 +4870,24 @@
       modalRecBtn.innerHTML = ICON_PLAY;
     }
   }
+  // Play modalAudio, first waiting for its clip if that is still being
+  // fetched (see makeAudio). Pausing, stopping or switching rows meanwhile
+  // clears modalPlayPending, which cancels the wait.
+  function playModalAudio() {
+    var audio = modalAudio;
+    if (!audio.srcReady) return audio.play();
+    modalPlayPending = audio;
+    return audio.srcReady.then(function () {
+      if (modalPlayPending !== audio) return;
+      modalPlayPending = null;
+      return audio.play();
+    });
+  }
   // Hard-stop: pause + tear down the audio + clear cursor. Used when
   // switching rows or closing the modal.
   function stopModalAudio() {
     audioRelease(stopModalAudio);
+    modalPlayPending = null;
     stopCursorLoop();
     if (modalAudio) { try { modalAudio.pause(); } catch (e) {} modalAudio = null; }
     if (modalRecBtn) {
@@ -6166,11 +6199,11 @@
 
       if (modalRecBtn === playBtn && modalAudio) {
         // Same row's button - toggle pause/resume.
-        if (modalAudio.paused) {
+        if (modalAudio.paused && modalPlayPending !== modalAudio) {
           playBtn.setAttribute('data-active', 'true');
           playBtn.innerHTML = ICON_PAUSE;
           audioClaim(stopModalAudio);   // stop any card / live-stream audio
-          modalAudio.play().catch(function () {});
+          playModalAudio().catch(function () {});
         } else {
           pauseModalAudio();
         }
@@ -6190,6 +6223,7 @@
       var audio = makeAudio(bgAudioUrl(pfile));
       modalAudio = audio;
       audio.addEventListener('loadedmetadata', function () {
+        if (modalAudio !== audio) return;   // stopped while its clip loaded
         strip.classList.add('armed');
       });
       audio.addEventListener('playing', startCursorLoop);
@@ -6208,11 +6242,12 @@
         }
       });
       audio.addEventListener('error', function () {
+        if (modalAudio !== audio) return;   // another recording took over
         stopModalAudio();
         playBtn.innerHTML = '<span style="font-size:8px">!</span>';
         setTimeout(function () { playBtn.innerHTML = ICON_PLAY; }, 1500);
       });
-      audio.play().catch(function () { stopModalAudio(); });
+      playModalAudio().catch(function () { if (modalAudio === audio) stopModalAudio(); });
       return;
     }
 

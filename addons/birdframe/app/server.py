@@ -169,6 +169,7 @@ def _config_js(opts: Options, birdnet_url: str) -> bytes:
         # viewSelector:false hides the collage/stats/atlas slider and adds
         # body.av-no-picker so the collage reclaims its bottom clearance.
         "view": "collage",
+        "windowHours": opts.window_hours,
         "viewSelector": False,
         "collageFill": opts.collage_fill,
         "sizeContrast": opts.size_contrast,

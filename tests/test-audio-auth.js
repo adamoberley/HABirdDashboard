@@ -39,7 +39,7 @@ class StubAudio {
   addEventListener(type, fn) { (this._listeners[type] = this._listeners[type] || []).push(fn); }
   dispatchEvent(evt) { (this._listeners[evt.type] || []).forEach((fn) => fn(evt)); return true; }
   load() {}
-  play() { this.paused = false; return Promise.resolve(); }
+  play() { this.playedWith = this._src; this.paused = false; return Promise.resolve(); }
   pause() { this.paused = true; }
 }
 StubAudio.instances = [];
@@ -66,6 +66,7 @@ function boot(fetchImpl, config) {
   return { window, card };
 }
 
+const CLIP_MS = 300;   // the clip takes a moment, as it does on a phone
 const calls = [];
 const fetchImpl = (url, opts) => {
   const u = String(url);
@@ -77,15 +78,42 @@ const fetchImpl = (url, opts) => {
   if (p.includes('/analytics/')) return ok({ data: [] });
   if (p.includes('/detections?queryType=search')) return ok({ data: [
     { id: 201, date: '2026-06-10', time: '08:20:00', scientificName: 'Corvus corax', commonName: 'Common Raven', confidence: 0.71 },
+    { id: 202, date: '2026-06-10', time: '08:10:00', scientificName: 'Corvus corax', commonName: 'Common Raven', confidence: 0.8 },
   ] });
   if (p.startsWith('/api/v2/audio/')) {
     const blob = { __id: '201', size: 8, type: 'audio/wav' };
-    return Promise.resolve({ ok: true, status: 200, blob: () => Promise.resolve(blob) });
+    return new Promise((resolve) => setTimeout(() =>
+      resolve({ ok: true, status: 200, blob: () => Promise.resolve(blob) }), CLIP_MS));
   }
   return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(404) });
 };
 
 const { window, card } = boot(fetchImpl);
+
+// Tapping again before the clip arrives cancels it; a third tap plays it.
+function cancelWhileLoading(root, firstBtn) {
+  const click = (el) => el.dispatchEvent(new window.MouseEvent('click', { bubbles: true, composed: true }));
+  const btn = root.querySelector('#modalRecordings .rec-row[data-file="202"] .play');
+  click(btn);
+  const audio = StubAudio.instances[StubAudio.instances.length - 1];
+  setTimeout(() => click(btn), CLIP_MS / 3);
+  setTimeout(() => {
+    try {
+      assert.ok(/^blob:/.test(audio.src), 'the cancelled clip still loaded');
+      assert.strictEqual(audio.playedWith, undefined, 'a cancelled clip never plays');
+      assert.ok(!btn.hasAttribute('data-active') && !firstBtn.hasAttribute('data-active'), 'both buttons show play');
+      click(btn);
+      setTimeout(() => {
+        try {
+          assert.ok(/^blob:/.test(audio.playedWith || ''), 'tapping again plays it');
+          assert.ok(btn.hasAttribute('data-active'), 'button shows it playing');
+          console.log('AUTHORIZED CLIP PLAYBACK TEST PASSED');
+          process.exit(0);
+        } catch (e) { console.error('FAIL:', e.message); process.exit(1); }
+      }, 50);
+    } catch (e) { console.error('FAIL:', e.message); process.exit(1); }
+  }, CLIP_MS * 2);
+}
 
 setTimeout(() => {
   try {
@@ -110,8 +138,11 @@ setTimeout(() => {
             assert.ok(clipAudio, 'an <audio> element was created for the clip');
             assert.ok(/^blob:/.test(clipAudio.src),
               'audio element points at a fetched blob, not the raw (401-prone) API URL: ' + clipAudio.src);
-            console.log('AUTHORIZED CLIP PLAYBACK TEST PASSED');
-            process.exit(0);
+            // #118: WebKit rejects a play() made before the clip is in.
+            assert.ok(/^blob:/.test(clipAudio.playedWith || ''),
+              'play() waited for the clip, was called with src: ' + JSON.stringify(clipAudio.playedWith));
+            assert.ok(playBtn.hasAttribute('data-active'), 'button shows it playing');
+            cancelWhileLoading(root, playBtn);
           } catch (e) { console.error('FAIL:', e.message); process.exit(1); }
         }, 600);
       } catch (e) { console.error('FAIL:', e.message); process.exit(1); }
