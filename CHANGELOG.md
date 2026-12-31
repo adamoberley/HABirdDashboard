@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- **Snowy Owl and Northern Shrike** (*Bubo scandiacus*, *Lanius borealis*),
+  perched and in flight.
+
 ## v1.11.0 — 2026-11-27
 
 ### Added
