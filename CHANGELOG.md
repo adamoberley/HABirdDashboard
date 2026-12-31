@@ -3,8 +3,38 @@
 ## Unreleased
 
 ### Added
-- **Snowy Owl and Northern Shrike** (*Bubo scandiacus*, *Lanius borealis*),
-  perched and in flight.
+- **63 Costa Rican species**
+  ([#114](https://github.com/adamoberley/HABirdDashboard/pull/114), by
+  @GuiAlDuS), perched and in flight: parrots and macaws, motmots, trogons,
+  toucans, potoos, owls, flycatchers and more.
+- **83 more species, mostly South African**
+  ([#116](https://github.com/adamoberley/HABirdDashboard/pull/116), by
+  @heinrichBlig), from Cape White-eye and Malachite Sunbird to Secretarybird
+  and Verreaux's Eagle, 165 illustrations. Their flight poses have no flight
+  heading yet, so the ring flow layout draws them upright.
+- **Snowy Owl and Northern Shrike**
+  ([#115](https://github.com/adamoberley/HABirdDashboard/pull/115), by
+  @jeremydenlinger), perched and in flight.
+
+### Changed
+- **Six library birds redrawn to match their species**
+  ([#114](https://github.com/adamoberley/HABirdDashboard/pull/114), by
+  @GuiAlDuS): Baird's Sandpiper, Black-billed Cuckoo, Western Wood-Pewee,
+  Vermilion Flycatcher, Caspian Tern, and the flying Barn Owl.
+
+### Fixed
+- **Recordings play on iPhone and iPad through Bird Card Proxy**
+  ([#118](https://github.com/adamoberley/HABirdDashboard/issues/118),
+  reported and diagnosed by @nat45928). With the proxy or an `api_token`
+  the clip is fetched first, but the popup pressed play before it arrived,
+  which Safari's engine refuses. It now waits for the clip, and tapping
+  again while it loads cancels it.
+- **A recording that fails to load no longer stops the one you tapped next.**
+- **Bird Frame no longer gets stuck when one request hangs**
+  ([#117](https://github.com/adamoberley/HABirdDashboard/pull/117), by
+  @tom-fleming). It waited for the page's network to go quiet, so a single
+  stalled request failed every render. It now waits for the birds and their
+  artwork. If BirdNET-Go is down, the TV keeps its last picture.
 
 ## v1.11.0 — 2026-11-27
 
