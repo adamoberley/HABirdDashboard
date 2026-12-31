@@ -4189,9 +4189,9 @@
       renderCollageFromData(animate);
       renderLatest();
       // Tells the Bird Frame add-on's screenshotter that the collage shows
-      // BirdNET-Go's answer, even when that is "no birds". A failed fetch
-      // doesn't count; the next poll may still get one.
-      if (parts[4]) collage.setAttribute('data-loaded', '');
+      // BirdNET-Go's answer, even when that is "no birds". A failed fetch or
+      // an error message doesn't count; the next poll may still get one.
+      if (parts[4] && !collage.querySelector('.collage-error')) collage.setAttribute('data-loaded', '');
     });
   }
 
